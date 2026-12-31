@@ -5,7 +5,7 @@ import { salas } from "@/data/salas";
 export const metadata: Metadata = {
   title: "Salas",
   description:
-    "Compara las salas de Casavi: Nube $12,999, Tokio en herradura $14,000, Cielo $12,999 y Cubo $11,000. Entrega a domicilio.",
+    "Compara las salas de Casavi: Nube $13,500, Tokio en herradura $14,000, Cielo $12,999 y Cubo $11,000. Entrega a domicilio.",
   alternates: { canonical: "/salas" },
 };
 
