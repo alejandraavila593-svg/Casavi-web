@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CalculadoraPagos } from "@/components/calculadora-pagos";
 import { Detalles } from "@/components/detalles";
 import { GaleriaSala } from "@/components/galeria-sala";
 import { JsonLd } from "@/components/json-ld";
@@ -47,6 +48,8 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
         })}
       />
       <GaleriaSala sala={sala} fotos={fotosPorColor(sala)} precio={textoPrecio(sala)} />
+
+      <CalculadoraPagos producto={`la sala ${sala.nombre}`} precio={sala.precio} />
 
       <section className="bg-stone">
         <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">

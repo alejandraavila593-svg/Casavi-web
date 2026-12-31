@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { CalculadoraPagos } from "@/components/calculadora-pagos";
 import { Detalles } from "@/components/detalles";
 import { JsonLd } from "@/components/json-ld";
 import { Medidas } from "@/components/medidas";
@@ -81,6 +82,8 @@ export default async function ComedorPage({ params }: PageProps<"/comedores/[slu
           />
         </div>
       </section>
+
+      <CalculadoraPagos producto={`el comedor ${comedor.nombre}`} precio={comedor.precio} />
 
       <section className="bg-stone">
         <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
