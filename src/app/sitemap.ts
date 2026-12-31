@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...salas.map(({ slug }) => `/salas/${slug}`),
     "/comedores",
     ...comedores.map(({ slug }) => `/comedores/${slug}`),
+    "/asesor",
     "/contacto",
   ].map((path) => ({
     url: `${site.url}${path}`,

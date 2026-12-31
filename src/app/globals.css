@@ -8,7 +8,15 @@
   --color-walnut: #5e3b29;
   --color-olive: #3f4a39;
   --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-subir: subir 400ms var(--ease-suave) backwards;
   --animate-cambio: cambio 250ms ease-out;
+
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
 
   @keyframes cambio {
     from {
@@ -77,6 +85,7 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

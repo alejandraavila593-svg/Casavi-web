@@ -26,6 +26,7 @@ Si cambias una variable después de publicar, ve a **Deployments → Redeploy** 
 - **Salas (textos, precios, medidas):** `src/data/salas.ts`
 - **Comedores (textos, precios, medidas, enchapados):** `src/data/comedores.ts`; sus fotos son verticales 4:5
 - **Comisiones por pago con tarjeta:** `src/config/comisiones.ts` (los porcentajes están al inicio)
+- **Asesor de Decoración:** preguntas y colores en `src/asesor/preguntas.ts`; reglas en `src/asesor/reglas.ts`; estilos de cada mueble en `estilos`, dentro de `src/data/`. Para conectar IA o n8n, `src/asesor/recomendar.ts`
 - **Testimonios:** `src/data/testimonios.ts` (instrucciones al inicio; sin testimonios, la sección no aparece)
 - **Colores de tela:** `src/data/telas.ts` (fotos simuladas en `src/assets/colores/`)
 - **Fotos:** reemplaza los archivos de `src/assets/` con el mismo nombre (horizontales 3:2, de preferencia 1600 px de ancho o más).

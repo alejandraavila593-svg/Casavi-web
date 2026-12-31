@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { productosAsesor } from "@/asesor/productos";
+import { Asesor } from "@/components/asesor";
 import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
 import { JsonLd } from "@/components/json-ld";
@@ -56,6 +58,14 @@ export default function Home() {
                 Ver los comedores
               </Link>
             </div>
+            <p className="mt-6">
+              <Link
+                href="/asesor"
+                className="font-semibold underline decoration-ink/40 underline-offset-4 transition-[text-decoration-color] duration-250 hover:decoration-ink"
+              >
+                ¿No sabes cuál elegir? Te ayudamos
+              </Link>
+            </p>
           </div>
           <div className="relative order-1 aspect-3/2 lg:order-2">
             <Image
@@ -98,6 +108,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <Asesor productos={productosAsesor} />
 
       <section className="bg-olive text-paper">
         <div data-aparece="seccion" className="wrap grid gap-10 py-16 sm:py-20 md:grid-cols-2 md:gap-16">

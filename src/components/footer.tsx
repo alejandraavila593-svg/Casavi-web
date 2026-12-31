@@ -43,6 +43,11 @@ export function Footer() {
         </nav>
         <ul>
           <li>
+            <Link href="/asesor" className={link}>
+              Asesor de Decoración
+            </Link>
+          </li>
+          <li>
             <Link href="/contacto" className={link}>
               Horario y contacto
             </Link>

@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import type { Estilo } from "@/asesor/tipos";
 import ovalado from "@/assets/comedor-ovalado.jpg";
 import ovaladoVentana from "@/assets/comedor-ovalado-ventana.jpg";
 import redondo from "@/assets/comedor-redondo.jpg";
@@ -13,6 +14,8 @@ export type Comedor = {
   descripcion: string;
   forma: string;
   sillas: number;
+  /** Los usa el Asesor de Decoración para recomendar. */
+  estilos: Estilo[];
   /** Precio público en pesos, con sillas. */
   precio: number;
   /** Medida estándar de la mesa en centímetros. Sin este dato, se pide por WhatsApp. */
@@ -33,6 +36,7 @@ export const comedores: Comedor[] = [
       "Una mesa de orillas redondeadas, sin esquinas, sobre dos bases acanaladas. Las seis sillas tienen brazos curvos de madera, con asiento y respaldo tapizados.",
     forma: "Ovalada",
     sillas: 6,
+    estilos: ["nordico", "contemporaneo", "minimalista"],
     precio: 19800,
     medidas: { largo: 180, ancho: 90 },
     fotos: [
@@ -51,6 +55,7 @@ export const comedores: Comedor[] = [
       "Una mesa redonda sobre una sola base al centro, para que nadie quede en la cabecera. Las seis sillas tienen brazos curvos de madera, con asiento y respaldo tapizados.",
     forma: "Redonda",
     sillas: 6,
+    estilos: ["elegante", "moderno", "contemporaneo"],
     precio: 22000,
     fotos: [
       { src: redondo, alt: "Comedor redondo de madera oscura con seis sillas de tapiz beige" },
