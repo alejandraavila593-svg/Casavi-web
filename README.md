@@ -17,6 +17,8 @@ Next.js (App Router), Tailwind CSS y TypeScript. Todas las páginas son estátic
 | `NEXT_PUBLIC_DIRECCION`, `NEXT_PUBLIC_CIUDAD`, `NEXT_PUBLIC_ESTADO` | calle, ciudad, estado | Dirección, mapa y datos para Google |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.tudominio.com` | Solo con dominio propio |
 
+El WhatsApp y el Instagram actuales ya están en `src/config/site.ts`; las variables solo hacen falta para cambiarlos.
+
 Si cambias una variable después de publicar, ve a **Deployments → Redeploy** para que se aplique.
 
 ## Qué editar

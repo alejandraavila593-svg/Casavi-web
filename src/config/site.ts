@@ -1,4 +1,4 @@
-/** Datos del negocio. El contacto se configura con variables de entorno (ver .env.example). */
+/** Datos del negocio. Las variables de entorno (ver .env.example) tienen prioridad sobre estos valores. */
 
 function clean(value: string | undefined) {
   return value?.trim() || undefined;
@@ -26,8 +26,8 @@ export const site = {
   url: resolveUrl(),
   description:
     "Salas Nube, Tokio, Cielo y Cubo desde $11,000. Elige tu color directo de catálogo, con entrega a domicilio. Casavi Muebles.",
-  whatsapp: normalizeWhatsapp(process.env.NEXT_PUBLIC_WHATSAPP),
-  instagram: clean(process.env.NEXT_PUBLIC_INSTAGRAM)?.replace(/^@/, ""),
+  whatsapp: normalizeWhatsapp(clean(process.env.NEXT_PUBLIC_WHATSAPP) ?? "3347893056"),
+  instagram: (clean(process.env.NEXT_PUBLIC_INSTAGRAM) ?? "casavimueblesgdl").replace(/^@/, ""),
   direccion: clean(process.env.NEXT_PUBLIC_DIRECCION),
   ciudad: clean(process.env.NEXT_PUBLIC_CIUDAD),
   estado: clean(process.env.NEXT_PUBLIC_ESTADO),
