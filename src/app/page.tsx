@@ -5,7 +5,7 @@ import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
 import { JsonLd } from "@/components/json-ld";
 import { SalaPanel } from "@/components/sala-panel";
-import { mensajeDireccion, site, ubicacion } from "@/config/site";
+import { mensajeCatalogo, mensajeDireccion, site, ubicacion } from "@/config/site";
 import { getSala, salas } from "@/data/salas";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -82,9 +82,14 @@ export default function Home() {
           <div>
             <h2 className="text-3xl sm:text-4xl">Tu color, directo de catálogo</h2>
             <p className="mt-4 max-w-md text-lg text-paper/85">
-              Las fotos muestran solo algunos tonos. Pide el catálogo de colores y elige el que va
-              con tu casa.
+              En cada sala puedes ver los colores más pedidos. Hay más en el catálogo que te mandamos
+              por WhatsApp.
             </p>
+            <CotizarLink
+              mensaje={mensajeCatalogo}
+              texto="Pide el catálogo por WhatsApp"
+              className="mt-6 bg-paper text-ink hover:bg-stone"
+            />
           </div>
           <div>
             <h2 className="text-3xl sm:text-4xl">Entrega a domicilio</h2>

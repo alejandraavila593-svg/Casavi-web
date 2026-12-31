@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Medidas } from "@/components/medidas";
 import { SalaPanel } from "@/components/sala-panel";
 import { site } from "@/config/site";
-import { getSala, salas, textoPrecio, type Sala } from "@/data/salas";
+import { fotosPorColor, getSala, salas, textoPrecio, type Sala } from "@/data/salas";
 
 export const dynamicParams = false;
 
@@ -63,7 +63,7 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
   return (
     <>
       <JsonLd data={datosEstructurados(sala)} />
-      <GaleriaSala sala={sala} precio={textoPrecio(sala)} />
+      <GaleriaSala sala={sala} fotos={fotosPorColor(sala)} precio={textoPrecio(sala)} />
 
       <section className="bg-stone">
         <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">

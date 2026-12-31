@@ -4,6 +4,7 @@ import cuboAzul from "@/assets/cubo-azul.jpg";
 import nubeArena from "@/assets/nube-arena.jpg";
 import nubeVerde from "@/assets/nube-verde.jpg";
 import tokioVerde from "@/assets/tokio-verde.jpg";
+import { simulaciones, telas } from "@/data/telas";
 
 export type Foto = {
   color: string;
@@ -11,6 +12,8 @@ export type Foto = {
   muestra: string;
   src: StaticImageData;
   alt: string;
+  /** El color se aplicó digitalmente sobre la foto original. */
+  simulada?: boolean;
 };
 
 export type Sala = {
@@ -23,7 +26,7 @@ export type Sala = {
   precio: number;
   /** En centímetros. Sin este dato, la página ofrece pedir las medidas por WhatsApp. */
   medidas?: { largo: number; fondo: number; alto: number };
-  /** La primera foto es la principal. */
+  /** Fotos reales; la primera es la principal. */
   fotos: [Foto, ...Foto[]];
 };
 
@@ -113,3 +116,14 @@ const pesos = new Intl.NumberFormat("es-MX", {
 });
 
 export const textoPrecio = (sala: Sala) => pesos.format(sala.precio);
+
+/** Fotos reales seguidas de la misma sala en las telas más pedidas. */
+export function fotosPorColor(sala: Sala): Foto[] {
+  const simuladas = telas.flatMap(({ id, nombre, muestra }) => {
+    const src = simulaciones[sala.slug]?.[id];
+    if (!src) return [];
+    const alt = `Sala ${sala.nombre} con el color ${nombre} simulado`;
+    return [{ color: nombre, muestra, src, alt, simulada: true }];
+  });
+  return [...sala.fotos, ...simuladas];
+}

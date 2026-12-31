@@ -36,6 +36,8 @@ export const site = {
 export const ubicacion =
   [site.direccion, site.ciudad, site.estado].filter(Boolean).join(", ") || undefined;
 
+export const mensajeCatalogo = "Hola, ¿me mandas el catálogo de colores de Casavi?";
+
 export const mensajeDireccion = "Hola, ¿me compartes la dirección del showroom de Casavi?";
 
 /** Enlace de WhatsApp con el mensaje escrito; undefined si aún no hay número. */
