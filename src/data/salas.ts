@@ -38,7 +38,7 @@ export const salas: Sala[] = [
     descripcion:
       "Asientos muy acolchados, respaldos sueltos y un chaise a juego. Es la sala para las tardes en las que nadie se quiere levantar.",
     configuracion: "En L, con chaise",
-    precio: 13500,
+    precio: 12999,
     fotos: [
       {
         color: "Arena",

@@ -7,10 +7,10 @@
    ============================================================ */
 
 const CONTADO: Comision = 0;
-const MESES_3: Comision = null;
-const MESES_6: Comision = null;
-const MESES_9: Comision = null;
-const MESES_12: Comision = null;
+const MESES_3: Comision = 4.69;
+const MESES_6: Comision = 7.69;
+const MESES_9: Comision = 11.19;
+const MESES_12: Comision = 12.89;
 
 /* ================== No edites de aquí en adelante ================== */
 
