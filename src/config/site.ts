@@ -25,7 +25,7 @@ export const site = {
   /** Solo para uso en el servidor (metadatos, sitemap, JSON-LD). */
   url: resolveUrl(),
   description:
-    "Salas Nube, Cielo, Tokio y Cubo. Elige modelo y tono, pide tu cotización y conócelas en el showroom de Casavi Muebles.",
+    "Salas Nube, Tokio, Cielo y Cubo desde $11,000. Elige tu color directo de catálogo, con entrega a domicilio. Casavi Muebles.",
   whatsapp: normalizeWhatsapp(process.env.NEXT_PUBLIC_WHATSAPP),
   instagram: clean(process.env.NEXT_PUBLIC_INSTAGRAM)?.replace(/^@/, ""),
   direccion: clean(process.env.NEXT_PUBLIC_DIRECCION),

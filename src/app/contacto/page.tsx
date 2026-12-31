@@ -49,7 +49,7 @@ export default function ContactoPage() {
         )}
       </div>
       <section>
-        <h2 className="mb-6 text-2xl">Pide tu cotización</h2>
+        <h2 className="mb-6 text-3xl">Pide tu cotización</h2>
         {site.whatsapp ? (
           <CotizarForm />
         ) : (

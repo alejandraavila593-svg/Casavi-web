@@ -8,7 +8,7 @@ export default function NotFound() {
     <div className="wrap py-24">
       <h1 className="text-4xl sm:text-5xl">Aquí no hay ninguna sala</h1>
       <p className="mt-5 text-lg text-ink-soft">La página que buscas no existe o cambió de dirección.</p>
-      <Link href="/salas" className="btn mt-8 bg-ink text-white hover:bg-brick">
+      <Link href="/salas" className="btn mt-8 bg-walnut text-paper hover:bg-ink">
         Ver las salas
       </Link>
     </div>

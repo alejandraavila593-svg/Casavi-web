@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Unbounded } from "next/font/google";
+import { Instrument_Sans, Jost } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/config/site";
 import "./globals.css";
 
 const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
-const display = Unbounded({ variable: "--font-unbounded", subsets: ["latin"] });
+const display = Jost({ variable: "--font-jost", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Casavi Muebles | Salas Nube, Cielo, Tokio y Cubo",
+    default: "Casavi Muebles | Espacios que inspiran",
     template: "%s | Casavi Muebles",
   },
   description: site.description,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f2f5f7" };
+export const viewport: Viewport = { themeColor: "#f6f2ed" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

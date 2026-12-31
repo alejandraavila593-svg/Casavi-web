@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Marca } from "@/components/marca";
 import { site, ubicacion, whatsappUrl } from "@/config/site";
 import { salas } from "@/data/salas";
 
@@ -7,13 +8,14 @@ const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underli
 export function Footer() {
   const whatsapp = whatsappUrl("Hola, me interesa una sala de Casavi.");
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-ink text-paper">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="font-display text-3xl font-semibold tracking-tight">casavi</p>
-          {ubicacion && <p className="mt-4 max-w-xs text-white/75">{ubicacion}</p>}
-          <p className="mt-4 max-w-sm text-sm text-white/75">
-            Imágenes ilustrativas. Confirma medidas, tonos y precio al cotizar.
+          <Marca className="text-4xl" />
+          <p className="mt-4 text-lg">Espacios que inspiran</p>
+          {ubicacion && <p className="mt-4 max-w-xs text-paper/75">{ubicacion}</p>}
+          <p className="mt-4 max-w-sm text-sm text-paper/75">
+            El color puede variar según la tela y tu pantalla. Confirma medidas y colores al cotizar.
           </p>
         </div>
         <nav aria-label="Salas">

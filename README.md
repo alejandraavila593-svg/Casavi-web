@@ -22,7 +22,7 @@ Si cambias una variable después de publicar, ve a **Deployments → Redeploy** 
 ## Qué editar
 
 - **Modelos, textos y precios:** `src/data/salas.ts`
-- **Fotos:** reemplaza los archivos de `src/assets/` con el mismo nombre (horizontales 16:10, mínimo 1920 px de ancho). Las actuales son renders 3D ilustrativos, no fotos de los productos.
+- **Fotos:** reemplaza los archivos de `src/assets/` con el mismo nombre (horizontales 3:2, de preferencia 1600 px de ancho o más).
 - **Imagen al compartir en redes:** `src/app/opengraph-image.jpg` (1200 × 630)
 - **Horario:** `src/components/horario.tsx`, y `openingHours` en `src/app/page.tsx`
 

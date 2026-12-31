@@ -5,15 +5,15 @@ import { salas } from "@/data/salas";
 export const metadata: Metadata = {
   title: "Salas",
   description:
-    "Conoce las salas de Casavi: Nube modular, Tokio en herradura, Cielo y Cubo de 3 metros. Nube y Tokio desde $12,999.",
+    "Compara las salas de Casavi: Nube $13,500, Tokio en herradura $14,000, Cielo $12,999 y Cubo $11,000. Entrega a domicilio.",
   alternates: { canonical: "/salas" },
 };
 
 export default function SalasPage() {
   return (
     <>
-      <h1 className="wrap py-12 text-4xl sm:py-16 sm:text-6xl">Salas</h1>
-      <div className="grid md:grid-cols-2">
+      <h1 className="wrap pt-8 pb-10 text-5xl sm:pt-12 sm:text-6xl">Salas</h1>
+      <div className="wrap grid gap-x-8 gap-y-14 pb-20 md:grid-cols-2 sm:pb-28">
         {salas.map((sala) => (
           <SalaPanel key={sala.slug} sala={sala} titulo="h2" />
         ))}

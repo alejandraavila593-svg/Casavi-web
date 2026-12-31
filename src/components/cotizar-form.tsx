@@ -4,7 +4,7 @@ import type { SubmitEvent } from "react";
 import { whatsappUrl } from "@/config/site";
 import { salas } from "@/data/salas";
 
-const campo = "mt-2 block min-h-12 w-full rounded-xl border-2 border-ink/25 bg-white px-4 py-2.5 text-base focus:border-ink";
+const campo = "mt-2 block min-h-12 w-full border border-ink/25 bg-white px-4 py-2.5 text-base focus:border-ink";
 
 export function CotizarForm() {
   function enviar(event: SubmitEvent<HTMLFormElement>) {
@@ -44,10 +44,10 @@ export function CotizarForm() {
         <input name="entrega" maxLength={120} autoComplete="address-level2" className={campo} />
       </label>
       <label className="font-medium">
-        Tono, medidas o dudas (opcional)
+        Color, medidas o dudas (opcional)
         <textarea name="comentario" rows={3} maxLength={600} className={campo} />
       </label>
-      <button type="submit" className="btn cursor-pointer bg-ink text-white hover:bg-brick sm:justify-self-start">
+      <button type="submit" className="btn cursor-pointer bg-walnut text-paper hover:bg-ink sm:justify-self-start">
         Continuar en WhatsApp
       </button>
       <p className="text-sm text-ink-soft">

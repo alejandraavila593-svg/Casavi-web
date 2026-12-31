@@ -1,97 +1,115 @@
 import type { StaticImageData } from "next/image";
-import cielo from "@/assets/cielo.jpg";
-import cubo from "@/assets/cubo.jpg";
+import cieloArena from "@/assets/cielo-arena.jpg";
+import cuboAzul from "@/assets/cubo-azul.jpg";
 import nubeArena from "@/assets/nube-arena.jpg";
-import nubeArenaModulo from "@/assets/nube-arena-modulo.jpg";
-import nubeMarmol from "@/assets/nube-marmol.jpg";
-import nubeMarmolModulo from "@/assets/nube-marmol-modulo.jpg";
-import tokio from "@/assets/tokio.jpg";
+import nubeVerde from "@/assets/nube-verde.jpg";
+import tokioNegro from "@/assets/tokio-negro.jpg";
+import tokioVerde from "@/assets/tokio-verde.jpg";
+
+export type Foto = {
+  color: string;
+  /** Color de la muestra en el selector. */
+  muestra: string;
+  src: StaticImageData;
+  alt: string;
+};
 
 export type Sala = {
   slug: string;
   nombre: string;
   resumen: string;
   descripcion: string;
-  detalles: { etiqueta: string; valor: string }[];
-  /** Precio público "desde", en pesos. Sin valor = se cotiza. */
-  precioDesde?: number;
-  imagen: StaticImageData;
-  alt: string;
-  /** Clases del color de estudio de cada sala. */
-  panel: string;
+  configuracion: string;
+  /** Precio público en pesos. */
+  precio: number;
+  /** La primera foto es la principal. */
+  fotos: [Foto, ...Foto[]];
 };
 
 export const salas: Sala[] = [
   {
     slug: "nube",
     nombre: "Nube",
-    resumen: "Modular, redonda y muy acolchada. Crece con un módulo extra.",
+    resumen: "Cojines profundos y un chaise para subir los pies.",
     descripcion:
-      "Asientos y respaldos redondeados que forman una sola pieza. Elige el tono y, si necesitas más lugar, súmale un módulo extra.",
-    detalles: [
-      { etiqueta: "Tonos", valor: "Arena y mármol" },
-      { etiqueta: "Configuración", valor: "Estándar o con módulo extra" },
+      "Asientos muy acolchados, respaldos sueltos y un chaise a juego. Es la sala para las tardes en las que nadie se quiere levantar.",
+    configuracion: "En L, con chaise",
+    precio: 13500,
+    fotos: [
+      {
+        color: "Arena",
+        muestra: "#b9a99a",
+        src: nubeArena,
+        alt: "Sala Nube color arena con chaise y mesa de centro de madera",
+      },
+      {
+        color: "Verde",
+        muestra: "#3c4a38",
+        src: nubeVerde,
+        alt: "Sala Nube verde con chaise y una manta, en la sala de una casa",
+      },
     ],
-    precioDesde: 12999,
-    imagen: nubeArena,
-    alt: "Sala Nube en tono arena sobre fondo azul",
-    panel: "bg-sky text-ink",
   },
   {
     slug: "tokio",
     nombre: "Tokio",
-    resumen: "En herradura, para que todos queden de frente.",
+    resumen: "En herradura y capitonada, para que todos queden de frente.",
     descripcion:
-      "Una sala en forma de herradura que rodea la mesa de centro y junta a todos en la misma conversación.",
-    detalles: [
-      { etiqueta: "Tono", valor: "Negro" },
-      { etiqueta: "Configuración", valor: "Herradura" },
+      "Una herradura de módulos capitonados que rodea el espacio y junta a todos en la misma conversación.",
+    configuracion: "Herradura",
+    precio: 14000,
+    fotos: [
+      {
+        color: "Negro",
+        muestra: "#2b2b2d",
+        src: tokioNegro,
+        alt: "Sala Tokio negra en herradura, con módulos capitonados",
+      },
+      {
+        color: "Verde",
+        muestra: "#26382a",
+        src: tokioVerde,
+        alt: "Sala Tokio verde en herradura, vista de frente",
+      },
     ],
-    precioDesde: 12999,
-    imagen: tokio,
-    alt: "Sala Tokio negra en forma de herradura sobre fondo rojo",
-    panel: "bg-brick text-white",
   },
   {
     slug: "cielo",
     nombre: "Cielo",
-    resumen: "Ligera a la vista, suave al sentarte.",
+    resumen: "La más larga: líneas rectas y espacio para todos.",
     descripcion:
-      "Una sala de líneas suaves para espacios donde quieres comodidad sin saturar el cuarto. Pregunta por los tonos y medidas disponibles.",
-    detalles: [{ etiqueta: "Tonos y medidas", valor: "Se confirman al cotizar" }],
-    imagen: cielo,
-    alt: "Sala Cielo azul sobre fondo rosa claro",
-    panel: "bg-blush text-ink",
+      "Tres lugares amplios de líneas rectas, con vivos que marcan cada módulo y un taburete grande que completa el conjunto.",
+    configuracion: "Tres lugares con taburete",
+    precio: 12999,
+    fotos: [
+      {
+        color: "Arena",
+        muestra: "#bfa78d",
+        src: cieloArena,
+        alt: "Sala Cielo color arena con taburete, sobre un tapete de fibra natural",
+      },
+    ],
   },
   {
     slug: "cubo",
     nombre: "Cubo",
-    resumen: "Tres metros de líneas rectas.",
+    resumen: "Compacta por fuera, amplia al sentarte.",
     descripcion:
-      "Cojines cuadrados y brazos rectos en tres metros de largo. Para la pared grande que lleva tiempo pidiendo algo.",
-    detalles: [
-      { etiqueta: "Largo", valor: "3 metros" },
-      { etiqueta: "Tonos", valor: "Se confirman al cotizar" },
+      "Dos asientos profundos, brazos rectos, cojines sueltos y un taburete amplio que puedes acercar cuando quieras recostarte.",
+    configuracion: "Dos lugares con taburete",
+    precio: 11000,
+    fotos: [
+      {
+        color: "Azul",
+        muestra: "#3d3f4b",
+        src: cuboAzul,
+        alt: "Sala Cubo azul oscuro con cinco cojines y taburete",
+      },
     ],
-    imagen: cubo,
-    alt: "Sala Cubo verde de tres metros sobre fondo amarillo",
-    panel: "bg-mustard text-ink",
   },
 ];
 
 export const getSala = (slug: string) => salas.find((sala) => sala.slug === slug);
-
-export const tonosNube = [
-  { id: "arena", nombre: "Arena", muestra: "#dccdb4" },
-  { id: "marmol", nombre: "Mármol", muestra: "#b4b6b7" },
-] as const;
-
-export type TonoNube = (typeof tonosNube)[number]["id"];
-
-export const imagenesNube: Record<TonoNube, { estandar: StaticImageData; modulo: StaticImageData }> = {
-  arena: { estandar: nubeArena, modulo: nubeArenaModulo },
-  marmol: { estandar: nubeMarmol, modulo: nubeMarmolModulo },
-};
 
 const pesos = new Intl.NumberFormat("es-MX", {
   style: "currency",
@@ -99,5 +117,4 @@ const pesos = new Intl.NumberFormat("es-MX", {
   maximumFractionDigits: 0,
 });
 
-export const textoPrecio = (sala: Sala) =>
-  sala.precioDesde ? `Desde ${pesos.format(sala.precioDesde)}` : "Precio por cotización";
+export const textoPrecio = (sala: Sala) => pesos.format(sala.precio);

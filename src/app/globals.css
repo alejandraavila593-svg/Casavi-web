@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f2f5f7;
-  --color-ink: #12233a;
-  --color-ink-soft: #46566b;
-  --color-sky: #8fb4cf;
-  --color-brick: #a93420;
-  --color-blush: #e3b7a6;
-  --color-mustard: #ddb24c;
+  --color-paper: #f6f2ed;
+  --color-ink: #33271f;
+  --color-ink-soft: #6b5a4e;
+  --color-stone: #ddd1c5;
+  --color-walnut: #5e3b29;
+  --color-olive: #3f4a39;
 }
 
 @theme inline {
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-display: var(--font-jost), system-ui, sans-serif;
 }
 
 @layer base {
@@ -22,7 +21,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-medium leading-[1.12] tracking-tight text-balance;
+    @apply font-display font-normal leading-[1.08] tracking-[-0.015em] text-balance;
   }
   p {
     @apply text-pretty;
@@ -38,7 +37,7 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-center font-semibold transition-colors duration-150;
+  @apply inline-flex min-h-12 items-center justify-center px-7 py-3 text-center font-semibold transition-colors duration-150;
 }
 
 @media (prefers-reduced-motion: reduce) {

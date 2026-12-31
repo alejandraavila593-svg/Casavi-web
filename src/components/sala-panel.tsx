@@ -2,39 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { textoPrecio, type Sala } from "@/data/salas";
 
-/** Bloque a color de una sala: foto y ficha en su propio tono de estudio. */
-export function SalaPanel({
-  sala,
-  ancho = false,
-  titulo: Titulo = "h3",
-}: {
-  sala: Sala;
-  ancho?: boolean;
-  titulo?: "h2" | "h3";
-}) {
+/** Foto y ficha corta de una sala; todo el bloque lleva a su página. */
+export function SalaPanel({ sala, titulo: Titulo = "h3" }: { sala: Sala; titulo?: "h2" | "h3" }) {
+  const [foto] = sala.fotos;
   return (
-    <article
-      className={`group relative flex flex-col ${sala.panel} ${ancho ? "md:col-span-2 lg:flex-row" : ""}`}
-    >
-      <div className={`relative aspect-16/10 overflow-hidden ${ancho ? "lg:w-[64%]" : ""}`}>
+    <article className="group relative">
+      <div className="aspect-3/2 overflow-hidden bg-stone">
         <Image
-          src={sala.imagen}
-          alt={sala.alt}
-          fill
-          sizes={ancho ? "(min-width: 1024px) 64vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+          src={foto.src}
+          alt={foto.alt}
+          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
           placeholder="blur"
-          className="object-cover"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
-      <div className="flex flex-1 flex-col justify-end gap-3 p-6 sm:p-10">
-        <Titulo className="text-4xl sm:text-5xl">
-          <Link href={`/salas/${sala.slug}`} className="underline-offset-8 after:absolute after:inset-0 group-hover:underline">
+      <div className="mt-5 flex items-baseline justify-between gap-4">
+        <Titulo className="text-3xl sm:text-4xl">
+          <Link
+            href={`/salas/${sala.slug}`}
+            className="decoration-1 underline-offset-8 after:absolute after:inset-0 group-hover:underline"
+          >
             {sala.nombre}
           </Link>
         </Titulo>
-        <p className="max-w-md text-lg">{sala.resumen}</p>
-        <p className="font-semibold">{textoPrecio(sala)}</p>
+        <p className="font-display text-xl sm:text-2xl">{textoPrecio(sala)}</p>
       </div>
+      <p className="mt-2 max-w-md text-ink-soft">{sala.resumen}</p>
     </article>
   );
 }
