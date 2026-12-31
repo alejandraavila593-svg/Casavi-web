@@ -1,20 +1,29 @@
 import Link from "next/link";
 import { Marca } from "@/components/marca";
 
+const enlaces = [
+  { href: "/salas", texto: "Salas" },
+  { href: "/comedores", texto: "Comedores" },
+  { href: "/contacto", texto: "Showroom" },
+];
+
 export function Header() {
   return (
     <header className="bg-paper">
-      <div className="wrap flex h-18 items-center justify-between gap-4">
+      <div className="wrap flex h-18 items-center justify-between gap-2">
         <Link href="/" className="flex min-h-11 items-center">
-          <Marca className="text-2xl" />
+          <Marca className="text-xl sm:text-2xl" />
         </Link>
-        <nav aria-label="Principal" className="flex gap-1 text-[0.95rem] font-medium sm:gap-3">
-          <Link href="/salas" className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
-            Salas
-          </Link>
-          <Link href="/contacto" className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
-            Showroom
-          </Link>
+        <nav aria-label="Principal" className="flex text-sm font-medium max-[379px]:text-xs sm:gap-3 sm:text-[0.95rem]">
+          {enlaces.map(({ href, texto }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-11 items-center px-2 max-[379px]:px-1 underline-offset-4 hover:underline sm:px-3"
+            >
+              {texto}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

@@ -25,7 +25,7 @@ export const site = {
   /** Solo para uso en el servidor (metadatos, sitemap, JSON-LD). */
   url: resolveUrl(),
   description:
-    "Salas Nube, Tokio, Cielo y Cubo desde $11,000. Elige tu color directo de catálogo, con entrega a domicilio. Casavi Muebles.",
+    "Salas desde $11,000 y comedores de madera con 6 sillas desde $19,800. Elige tu color directo de catálogo, con entrega a domicilio. Casavi Muebles.",
   whatsapp: normalizeWhatsapp(clean(process.env.NEXT_PUBLIC_WHATSAPP) ?? "3347893056"),
   instagram: (clean(process.env.NEXT_PUBLIC_INSTAGRAM) ?? "casavimueblesgdl").replace(/^@/, ""),
   direccion: clean(process.env.NEXT_PUBLIC_DIRECCION),

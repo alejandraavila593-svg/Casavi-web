@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SalaPanel } from "@/components/sala-panel";
+import { ProductoPanel } from "@/components/producto-panel";
 import { salas } from "@/data/salas";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function SalasPage() {
       <h1 className="wrap pt-8 pb-10 text-5xl sm:pt-12 sm:text-6xl">Salas</h1>
       <div className="wrap grid gap-x-8 gap-y-14 pb-20 md:grid-cols-2 sm:pb-28">
         {salas.map((sala) => (
-          <SalaPanel key={sala.slug} sala={sala} titulo="h2" />
+          <ProductoPanel key={sala.slug} producto={sala} seccion="salas" titulo="h2" />
         ))}
       </div>
     </>

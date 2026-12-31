@@ -4,8 +4,9 @@ import Link from "next/link";
 import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
 import { JsonLd } from "@/components/json-ld";
-import { SalaPanel } from "@/components/sala-panel";
+import { ProductoPanel } from "@/components/producto-panel";
 import { mensajeCatalogo, mensajeDireccion, site, ubicacion } from "@/config/site";
+import { comedores } from "@/data/comedores";
 import { getSala, salas } from "@/data/salas";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -19,7 +20,7 @@ const tienda = {
   url: site.url,
   description: site.description,
   image: `${site.url}/opengraph-image.jpg`,
-  priceRange: "$11,000 - $14,000 MXN",
+  priceRange: "$11,000 - $22,000 MXN",
   openingHours: "Mo-Fr 09:00-17:00",
   ...(site.whatsapp && { telephone: `+${site.whatsapp}` }),
   ...(site.instagram && { sameAs: [`https://www.instagram.com/${site.instagram}`] }),
@@ -43,11 +44,14 @@ export default function Home() {
           <div className="order-2 flex flex-col justify-end px-5 py-10 sm:px-8 lg:order-1 lg:py-14 xl:pl-14">
             <h1 className="text-5xl sm:text-6xl xl:text-7xl">Espacios que inspiran</h1>
             <p className="mt-5 max-w-sm text-lg">
-              Salas para tu casa, en el color que elijas de catálogo y con entrega a domicilio.
+              Salas y comedores para tu casa, en el color que elijas de catálogo y con entrega a domicilio.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/salas" className="btn bg-walnut text-paper hover:bg-ink">
                 Ver las salas
+              </Link>
+              <Link href="/comedores" className="btn border border-ink hover:bg-ink hover:text-paper">
+                Ver los comedores
               </Link>
             </div>
           </div>
@@ -72,7 +76,21 @@ export default function Home() {
         </h2>
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {salas.map((sala) => (
-            <SalaPanel key={sala.slug} sala={sala} />
+            <ProductoPanel key={sala.slug} producto={sala} seccion="salas" />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="comedores" className="wrap pb-16 sm:pb-24">
+        <h2 id="comedores" className="text-4xl sm:text-5xl">
+          Elige tu comedor
+        </h2>
+        <p className="mt-4 mb-10 max-w-xl text-lg text-ink-soft">
+          De madera, con seis sillas incluidas y tapiz del color que tú elijas.
+        </p>
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+          {comedores.map((comedor) => (
+            <ProductoPanel key={comedor.slug} producto={comedor} seccion="comedores" />
           ))}
         </div>
       </section>
@@ -94,7 +112,7 @@ export default function Home() {
           <div>
             <h2 className="text-3xl sm:text-4xl">Entrega a domicilio</h2>
             <p className="mt-4 max-w-md text-lg text-paper/85">
-              Llevamos la sala hasta tu casa. Al cotizar te confirmamos la fecha de entrega en tu
+              Llevamos tus muebles hasta tu casa. Al cotizar te confirmamos la fecha de entrega en tu
               zona.
             </p>
           </div>

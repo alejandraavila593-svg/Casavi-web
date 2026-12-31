@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Detalles } from "@/components/detalles";
 import { GaleriaSala } from "@/components/galeria-sala";
 import { JsonLd } from "@/components/json-ld";
 import { Medidas } from "@/components/medidas";
-import { SalaPanel } from "@/components/sala-panel";
-import { site } from "@/config/site";
-import { fotosPorColor, getSala, salas, textoPrecio, type Sala } from "@/data/salas";
+import { ProductoPanel } from "@/components/producto-panel";
+import { textoPrecio } from "@/data/precio";
+import { fotosPorColor, getSala, salas } from "@/data/salas";
+import { datosProducto, metadataProducto } from "@/data/seo";
 
 export const dynamicParams = false;
 
@@ -16,37 +18,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/salas/[slug]">): Promise<Metadata> {
   const sala = getSala((await params).slug);
   if (!sala) return {};
-  const title = `Sala ${sala.nombre}`;
-  const description = `${sala.resumen} ${textoPrecio(sala)}. Colores de catálogo y entrega a domicilio.`;
-  const [{ src, alt }] = sala.fotos;
-  const images = [{ url: src.src, width: src.width, height: src.height, alt }];
-  return {
-    title,
-    description,
-    alternates: { canonical: `/salas/${sala.slug}` },
-    openGraph: { type: "website", locale: "es_MX", siteName: site.legalName, title, description, images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
-}
-
-function datosEstructurados(sala: Sala) {
-  const url = `${site.url}/salas/${sala.slug}`;
-  const migas = {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Salas", item: `${site.url}/salas` },
-      { "@type": "ListItem", position: 2, name: `Sala ${sala.nombre}`, item: url },
-    ],
-  };
-  const producto = {
-    "@type": "Product",
-    name: `Sala ${sala.nombre}`,
-    description: sala.descripcion,
-    image: sala.fotos.map(({ src }) => `${site.url}${src.src}`),
-    brand: { "@type": "Brand", name: site.name },
-    offers: { "@type": "Offer", url, priceCurrency: "MXN", price: sala.precio },
-  };
-  return { "@context": "https://schema.org", "@graph": [migas, producto] };
+  return metadataProducto({
+    title: `Sala ${sala.nombre}`,
+    description: `${sala.resumen} ${textoPrecio(sala)}. Colores de catálogo y entrega a domicilio.`,
+    path: `/salas/${sala.slug}`,
+    foto: sala.fotos[0],
+  });
 }
 
 export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
@@ -62,24 +39,32 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
 
   return (
     <>
-      <JsonLd data={datosEstructurados(sala)} />
+      <JsonLd
+        data={datosProducto({
+          nombre: `Sala ${sala.nombre}`,
+          producto: sala,
+          seccion: { nombre: "Salas", path: "/salas" },
+        })}
+      />
       <GaleriaSala sala={sala} fotos={fotosPorColor(sala)} precio={textoPrecio(sala)} />
 
       <section className="bg-stone">
         <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
           <p className="max-w-lg text-xl leading-relaxed sm:text-2xl">{sala.descripcion}</p>
-          <dl className="divide-y divide-ink/20 border-y border-ink/20">
-            {detalles.map(({ etiqueta, valor }) => (
-              <div key={etiqueta} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-4">
-                <dt>{etiqueta}</dt>
-                <dd className="font-semibold">{valor}</dd>
-              </div>
-            ))}
-          </dl>
+          <Detalles datos={detalles} />
         </div>
       </section>
 
-      <Medidas sala={sala} />
+      <Medidas
+        producto={`la sala ${sala.nombre}`}
+        medidas={sala.medidas}
+        pendiente={`Escríbenos y te pasamos el largo, el fondo y el alto de la sala ${sala.nombre}.`}
+        consejos={[
+          "El largo de la pared y el fondo que puedes ocupar.",
+          "El espacio libre para pasar alrededor de la sala.",
+          "Puertas, pasillos y escaleras por donde va a entrar.",
+        ]}
+      />
 
       <section aria-labelledby="otras" className="wrap pb-14 sm:pb-20">
         <h2 id="otras" className="mb-8 text-3xl sm:text-4xl">
@@ -87,7 +72,7 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
         </h2>
         <div className="grid gap-x-6 gap-y-12 sm:grid-cols-3">
           {otras.map((otra) => (
-            <SalaPanel key={otra.slug} sala={otra} />
+            <ProductoPanel key={otra.slug} producto={otra} seccion="salas" />
           ))}
         </div>
       </section>

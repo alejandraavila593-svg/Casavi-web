@@ -3,6 +3,8 @@ import { CotizarForm } from "@/components/cotizar-form";
 import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
 import { mensajeDireccion, site, ubicacion } from "@/config/site";
+import { comedores } from "@/data/comedores";
+import { salas } from "@/data/salas";
 
 export const metadata: Metadata = {
   title: "Showroom y contacto",
@@ -17,7 +19,7 @@ export default function ContactoPage() {
   return (
     <div className="wrap grid gap-14 py-12 sm:py-20 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h1 className="text-4xl sm:text-5xl">Ven a probarlas</h1>
+        <h1 className="text-4xl sm:text-5xl">Ven a conocerlos</h1>
         <p className="mt-5 max-w-md text-lg text-ink-soft">
           Entre semana te recibimos sin cita. En fin de semana, avísanos antes para esperarte.
         </p>
@@ -59,7 +61,12 @@ export default function ContactoPage() {
       <section>
         <h2 className="mb-6 text-3xl">Pide tu cotización</h2>
         {site.whatsapp ? (
-          <CotizarForm />
+          <CotizarForm
+            productos={[
+              ...salas.map(({ nombre }) => `Sala ${nombre}`),
+              ...comedores.map(({ nombre }) => `Comedor ${nombre}`),
+            ]}
+          />
         ) : (
           <p className="max-w-md text-lg text-ink-soft">
             Muy pronto podrás cotizar desde aquí por WhatsApp.

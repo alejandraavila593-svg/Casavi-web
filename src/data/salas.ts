@@ -109,14 +109,6 @@ export const salas: Sala[] = [
 
 export const getSala = (slug: string) => salas.find((sala) => sala.slug === slug);
 
-const pesos = new Intl.NumberFormat("es-MX", {
-  style: "currency",
-  currency: "MXN",
-  maximumFractionDigits: 0,
-});
-
-export const textoPrecio = (sala: Sala) => pesos.format(sala.precio);
-
 /** Fotos reales seguidas de la misma sala en las telas más pedidas. */
 export function fotosPorColor(sala: Sala): Foto[] {
   const simuladas = telas.flatMap(({ id, nombre, muestra }) => {

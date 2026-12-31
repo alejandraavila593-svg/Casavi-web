@@ -2,17 +2,16 @@
 
 import type { SubmitEvent } from "react";
 import { whatsappUrl } from "@/config/site";
-import { salas } from "@/data/salas";
 
 const campo = "mt-2 block min-h-12 w-full border border-ink/25 bg-white px-4 py-2.5 text-base focus:border-ink";
 
-export function CotizarForm() {
+export function CotizarForm({ productos }: { productos: string[] }) {
   function enviar(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const datos = new FormData(event.currentTarget);
     const texto = (nombre: string) => String(datos.get(nombre) ?? "").trim();
     const mensaje = [
-      `Hola, soy ${texto("nombre")}. Quiero cotizar: ${texto("sala")}.`,
+      `Hola, soy ${texto("nombre")}. Quiero cotizar: ${texto("producto")}.`,
       texto("entrega") && `Entrega en: ${texto("entrega")}.`,
       texto("comentario"),
     ]
@@ -29,12 +28,12 @@ export function CotizarForm() {
         <input name="nombre" required maxLength={80} autoComplete="name" className={campo} />
       </label>
       <div>
-        <label htmlFor="sala" className="font-medium">
-          Sala
+        <label htmlFor="producto" className="font-medium">
+          Sala o comedor
         </label>
-        <select id="sala" name="sala" className={campo}>
-          {salas.map((sala) => (
-            <option key={sala.slug}>Sala {sala.nombre}</option>
+        <select id="producto" name="producto" className={campo}>
+          {productos.map((producto) => (
+            <option key={producto}>{producto}</option>
           ))}
           <option>Todavía no sé cuál</option>
         </select>

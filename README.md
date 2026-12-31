@@ -23,7 +23,8 @@ Si cambias una variable después de publicar, ve a **Deployments → Redeploy** 
 
 ## Qué editar
 
-- **Modelos, textos y precios:** `src/data/salas.ts`
+- **Salas (textos, precios, medidas):** `src/data/salas.ts`
+- **Comedores (textos, precios, medidas, enchapados):** `src/data/comedores.ts`; sus fotos son verticales 4:5
 - **Colores de tela:** `src/data/telas.ts` (fotos simuladas en `src/assets/colores/`)
 - **Fotos:** reemplaza los archivos de `src/assets/` con el mismo nombre (horizontales 3:2, de preferencia 1600 px de ancho o más).
 - **Imagen al compartir en redes:** `src/app/opengraph-image.jpg` (1200 × 630)

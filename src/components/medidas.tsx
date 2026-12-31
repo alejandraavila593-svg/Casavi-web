@@ -1,9 +1,22 @@
 import { CotizarLink } from "@/components/cotizar-link";
-import type { Sala } from "@/data/salas";
 
-/** Medidas de la sala; mientras no estén capturadas, ofrece pedirlas por WhatsApp. */
-export function Medidas({ sala }: { sala: Sala }) {
-  const { medidas } = sala;
+/** Medidas del producto; mientras no estén capturadas, ofrece pedirlas por WhatsApp. */
+export function Medidas({
+  producto,
+  medidas,
+  nota,
+  pendiente,
+  consejos,
+}: {
+  /** Con artículo: "la sala Nube". */
+  producto: string;
+  /** En centímetros. */
+  medidas?: Record<string, number>;
+  nota?: string;
+  /** Texto cuando todavía no hay medidas. */
+  pendiente: string;
+  consejos: string[];
+}) {
   return (
     <section aria-labelledby="medidas" className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
       <div>
@@ -11,21 +24,22 @@ export function Medidas({ sala }: { sala: Sala }) {
           Medidas
         </h2>
         {medidas ? (
-          <dl className="mt-8 grid grid-cols-3 gap-4">
-            {(["largo", "fondo", "alto"] as const).map((lado) => (
-              <div key={lado}>
-                <dt className="text-ink-soft capitalize">{lado}</dt>
-                <dd className="mt-1 font-display text-2xl sm:text-4xl">{medidas[lado]} cm</dd>
-              </div>
-            ))}
-          </dl>
+          <>
+            <dl className="mt-8 grid grid-cols-3 gap-4">
+              {Object.entries(medidas).map(([lado, cm]) => (
+                <div key={lado}>
+                  <dt className="text-ink-soft capitalize">{lado === "diametro" ? "diámetro" : lado}</dt>
+                  <dd className="mt-1 font-display text-2xl sm:text-4xl">{cm} cm</dd>
+                </div>
+              ))}
+            </dl>
+            {nota && <p className="mt-6 max-w-md text-ink-soft">{nota}</p>}
+          </>
         ) : (
           <>
-            <p className="mt-4 max-w-md text-lg text-ink-soft">
-              Escríbenos y te pasamos el largo, el fondo y el alto de la sala {sala.nombre}.
-            </p>
+            <p className="mt-4 max-w-md text-lg text-ink-soft">{pendiente}</p>
             <CotizarLink
-              mensaje={`Hola, ¿me compartes las medidas de la sala ${sala.nombre}?`}
+              mensaje={`Hola, ¿me compartes las medidas de ${producto}?`}
               texto="Pide las medidas por WhatsApp"
               className="mt-6 border border-ink hover:bg-ink hover:text-paper"
             />
@@ -35,9 +49,11 @@ export function Medidas({ sala }: { sala: Sala }) {
       <div>
         <h3 className="text-2xl">Antes de elegir, mide</h3>
         <ul className="mt-4 divide-y divide-ink/20 border-y border-ink/20">
-          <li className="py-4">El largo de la pared y el fondo que puedes ocupar.</li>
-          <li className="py-4">El espacio libre para pasar alrededor de la sala.</li>
-          <li className="py-4">Puertas, pasillos y escaleras por donde va a entrar.</li>
+          {consejos.map((consejo) => (
+            <li key={consejo} className="py-4">
+              {consejo}
+            </li>
+          ))}
         </ul>
       </div>
     </section>

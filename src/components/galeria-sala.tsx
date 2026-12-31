@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { CatalogoNota } from "@/components/catalogo-nota";
 import { CotizarLink } from "@/components/cotizar-link";
-import { mensajeCatalogo, whatsappUrl } from "@/config/site";
 import type { Foto, Sala } from "@/data/salas";
 
 /** Foto principal, selector de color y botón para cotizar el color elegido. */
@@ -27,8 +27,6 @@ export function GaleriaSala({ sala, fotos, precio }: { sala: Sala; fotos: Foto[]
     setListas(agregar(i));
     if (i === activa) setVisible(i);
   }
-
-  const catalogo = whatsappUrl(mensajeCatalogo);
 
   return (
     <section className="wrap grid gap-8 pt-4 pb-14 lg:grid-cols-[1.75fr_1fr] lg:items-center lg:gap-14 lg:pt-8">
@@ -92,22 +90,7 @@ export function GaleriaSala({ sala, fotos, precio }: { sala: Sala; fotos: Foto[]
             ))}
           </div>
         </fieldset>
-        <p className="mt-4 max-w-sm text-ink-soft">
-          Hay más colores en el{" "}
-          {catalogo ? (
-            <a
-              href={catalogo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-ink underline underline-offset-4"
-            >
-              catálogo que te mandamos por WhatsApp
-            </a>
-          ) : (
-            "catálogo"
-          )}
-          .
-        </p>
+        <CatalogoNota />
         <CotizarLink
           mensaje={`Hola, quiero cotizar la sala ${sala.nombre} en color ${foto.color}.`}
           className="mt-8 bg-walnut text-paper hover:bg-ink"
