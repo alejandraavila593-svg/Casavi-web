@@ -29,7 +29,7 @@ export function OpcionesComedor({
           {enchapados.map((opcion) => (
             <label
               key={opcion}
-              className="flex min-h-11 cursor-pointer items-center border border-ink/30 px-4 transition-colors duration-150 hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+              className="flex min-h-11 cursor-pointer items-center border border-ink/30 px-4 transition-colors duration-250 hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
             >
               <input
                 type="radio"
@@ -54,7 +54,7 @@ export function OpcionesComedor({
             <label
               key={color}
               title={color}
-              className="cursor-pointer rounded-full border-2 border-transparent p-1 transition-colors duration-150 hover:border-ink/40 has-checked:border-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+              className="cursor-pointer rounded-full border-2 border-transparent p-1 transition-colors duration-250 hover:border-ink/40 has-checked:border-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
             >
               <input
                 type="radio"

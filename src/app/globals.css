@@ -7,6 +7,14 @@
   --color-stone: #ddd1c5;
   --color-walnut: #5e3b29;
   --color-olive: #3f4a39;
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-cambio: cambio 250ms ease-out;
+
+  @keyframes cambio {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @theme inline {
@@ -37,11 +45,38 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center px-7 py-3 text-center font-semibold transition-colors duration-150;
+  @apply inline-flex min-h-12 items-center justify-center px-7 py-3 text-center font-semibold transition-[color,background-color,border-color,box-shadow,scale] duration-[250ms] ease-suave;
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: 0 6px 18px -8px rgb(51 39 31 / 0.45);
+    }
+  }
+  &:active {
+    scale: 0.98;
+  }
+}
+
+/* Subrayado que aparece poco a poco. */
+@utility subrayado {
+  @apply underline decoration-transparent transition-[text-decoration-color] duration-[250ms] ease-suave;
+  @media (hover: hover) {
+    &:hover,
+    .group:hover & {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* Ver src/components/animaciones.tsx */
+@media screen {
+  [data-oculto] {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

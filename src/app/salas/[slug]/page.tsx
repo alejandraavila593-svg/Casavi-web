@@ -52,7 +52,7 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
       <CalculadoraPagos producto={`la sala ${sala.nombre}`} precio={sala.precio} />
 
       <section className="bg-stone">
-        <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+        <div data-aparece="seccion" className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
           <p className="max-w-lg text-xl leading-relaxed sm:text-2xl">{sala.descripcion}</p>
           <Detalles datos={detalles} />
         </div>
@@ -70,7 +70,7 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
       />
 
       <section aria-labelledby="otras" className="wrap pb-14 sm:pb-20">
-        <h2 id="otras" className="mb-8 text-3xl sm:text-4xl">
+        <h2 data-aparece="seccion" id="otras" className="mb-8 text-3xl sm:text-4xl">
           Compara con las demás
         </h2>
         <div className="grid gap-x-6 gap-y-12 sm:grid-cols-3">

@@ -18,7 +18,7 @@ export function Medidas({
   consejos: string[];
 }) {
   return (
-    <section aria-labelledby="medidas" className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+    <section data-aparece="seccion" aria-labelledby="medidas" className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 id="medidas" className="text-3xl sm:text-4xl">
           Medidas

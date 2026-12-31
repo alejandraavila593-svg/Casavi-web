@@ -70,7 +70,7 @@ export function GaleriaSala({ sala, fotos, precio }: { sala: Sala; fotos: Foto[]
                 key={color}
                 title={color}
                 onPointerEnter={() => setPedidas(agregar(i))}
-                className="cursor-pointer rounded-full border-2 border-transparent p-1 transition-colors duration-150 hover:border-ink/40 has-checked:border-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+                className="cursor-pointer rounded-full border-2 border-transparent p-1 transition-colors duration-250 hover:border-ink/40 has-checked:border-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
               >
                 <input
                   type="radio"

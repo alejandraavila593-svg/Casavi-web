@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Jost } from "next/font/google";
+import { Animaciones } from "@/components/animaciones";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/config/site";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Animaciones />
       </body>
     </html>
   );

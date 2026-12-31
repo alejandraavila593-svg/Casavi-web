@@ -20,7 +20,7 @@ export function CalculadoraPagos({
 
   return (
     <section aria-labelledby="pagos" className="wrap pb-14 sm:pb-20">
-      <div className="grid gap-8 border-t border-ink/20 pt-10 sm:pt-14 lg:grid-cols-2 lg:gap-16">
+      <div data-aparece="seccion" className="grid gap-8 border-t border-ink/20 pt-10 sm:pt-14 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 id="pagos" className="text-3xl sm:text-4xl">
             Calcula tu pago con tarjeta
@@ -31,7 +31,7 @@ export function CalculadoraPagos({
               {plazos.map((plazo, i) => (
                 <label
                   key={plazo.texto}
-                  className="flex min-h-11 cursor-pointer items-center border border-ink/30 px-4 transition-colors duration-150 hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+                  className="flex min-h-11 cursor-pointer items-center border border-ink/30 px-4 transition-colors duration-250 hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
                 >
                   <input
                     type="radio"
@@ -48,38 +48,40 @@ export function CalculadoraPagos({
           </fieldset>
         </div>
         <div aria-live="polite" className="lg:min-h-36">
-          {pago ? (
-            <>
-              <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                <div>
-                  <dt className="text-ink-soft">
-                    {comision ? `Precio final con comisión (${comision}%)` : "Precio final"}
-                  </dt>
-                  <dd className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">{pago.total}</dd>
-                </div>
-                <div>
-                  <dt className="text-ink-soft">{meses > 1 ? "Pago mensual" : "Forma de pago"}</dt>
-                  <dd className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">
-                    {meses > 1 ? pago.mensual : "Un solo pago"}
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-6 text-sm text-ink-soft">
-                Cálculo estimado{meses > 1 && ` a ${texto}`}. Confirma el total al cotizar.
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="max-w-md text-lg">
-                Escríbenos y te confirmamos el total y el pago mensual a {texto}.
-              </p>
-              <CotizarLink
-                mensaje={`Hola, quiero saber cuánto pago por ${producto} a ${texto} con tarjeta.`}
-                texto={`Preguntar por ${texto}`}
-                className="mt-6 border border-ink hover:bg-ink hover:text-paper"
-              />
-            </>
-          )}
+          <div key={elegido} className="animate-cambio">
+            {pago ? (
+              <>
+                <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-ink-soft">
+                      {comision ? `Precio final con comisión (${comision}%)` : "Precio final"}
+                    </dt>
+                    <dd className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">{pago.total}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-soft">{meses > 1 ? "Pago mensual" : "Forma de pago"}</dt>
+                    <dd className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">
+                      {meses > 1 ? pago.mensual : "Un solo pago"}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-6 text-sm text-ink-soft">
+                  Cálculo estimado{meses > 1 && ` a ${texto}`}. Confirma el total al cotizar.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="max-w-md text-lg">
+                  Escríbenos y te confirmamos el total y el pago mensual a {texto}.
+                </p>
+                <CotizarLink
+                  mensaje={`Hola, quiero saber cuánto pago por ${producto} a ${texto} con tarjeta.`}
+                  texto={`Preguntar por ${texto}`}
+                  className="mt-6 border border-ink hover:bg-ink hover:text-paper"
+                />
+              </>
+            )}
+          </div>
         </div>
       </div>
     </section>

@@ -71,7 +71,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="salas" className="wrap py-16 sm:py-24">
-        <h2 id="salas" className="mb-10 text-4xl sm:text-5xl">
+        <h2 data-aparece="seccion" id="salas" className="mb-10 text-4xl sm:text-5xl">
           Elige tu sala
         </h2>
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
@@ -82,12 +82,14 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="comedores" className="wrap pb-16 sm:pb-24">
-        <h2 id="comedores" className="text-4xl sm:text-5xl">
-          Elige tu comedor
-        </h2>
-        <p className="mt-4 mb-10 max-w-xl text-lg text-ink-soft">
-          De madera, con seis sillas incluidas y tapiz del color que tú elijas.
-        </p>
+        <div data-aparece="seccion">
+          <h2 id="comedores" className="text-4xl sm:text-5xl">
+            Elige tu comedor
+          </h2>
+          <p className="mt-4 mb-10 max-w-xl text-lg text-ink-soft">
+            De madera, con seis sillas incluidas y tapiz del color que tú elijas.
+          </p>
+        </div>
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {comedores.map((comedor) => (
             <ProductoPanel key={comedor.slug} producto={comedor} seccion="comedores" />
@@ -96,7 +98,7 @@ export default function Home() {
       </section>
 
       <section className="bg-olive text-paper">
-        <div className="wrap grid gap-10 py-16 sm:py-20 md:grid-cols-2 md:gap-16">
+        <div data-aparece="seccion" className="wrap grid gap-10 py-16 sm:py-20 md:grid-cols-2 md:gap-16">
           <div>
             <h2 className="text-3xl sm:text-4xl">Tu color, directo de catálogo</h2>
             <p className="mt-4 max-w-md text-lg text-paper/85">
@@ -119,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+      <section data-aparece="seccion" className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="text-4xl sm:text-5xl">Siéntate antes de decidir</h2>
           <p className="mt-5 max-w-md text-lg text-ink-soft">

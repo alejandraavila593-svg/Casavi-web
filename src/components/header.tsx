@@ -19,7 +19,7 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              className="flex min-h-11 items-center px-2 max-[379px]:px-1 underline-offset-4 hover:underline sm:px-3"
+              className="flex min-h-11 items-center px-2 max-[379px]:px-1 subrayado underline-offset-4 sm:px-3"
             >
               {texto}
             </Link>

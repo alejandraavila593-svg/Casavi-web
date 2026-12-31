@@ -86,7 +86,7 @@ export default async function ComedorPage({ params }: PageProps<"/comedores/[slu
       <CalculadoraPagos producto={`el comedor ${comedor.nombre}`} precio={comedor.precio} />
 
       <section className="bg-stone">
-        <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+        <div data-aparece="seccion" className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
           <div>
             <p className="mb-10 max-w-lg text-xl leading-relaxed sm:text-2xl">{comedor.descripcion}</p>
             <Detalles datos={datos} />
@@ -114,7 +114,7 @@ export default async function ComedorPage({ params }: PageProps<"/comedores/[slu
       />
 
       <section aria-labelledby="otros" className="wrap pb-14 sm:pb-20">
-        <h2 id="otros" className="mb-8 text-3xl sm:text-4xl">
+        <h2 data-aparece="seccion" id="otros" className="mb-8 text-3xl sm:text-4xl">
           Mira también
         </h2>
         <div className="max-w-md">
