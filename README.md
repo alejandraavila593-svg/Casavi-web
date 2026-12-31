@@ -1,0 +1,35 @@
+# Casavi Muebles: sitio web
+
+Next.js (App Router), Tailwind CSS y TypeScript. Todas las páginas son estáticas.
+
+## Publicar en Vercel
+
+1. Entra a <https://vercel.com/new> con tu cuenta de GitHub.
+2. En **Import Git Repository**, elige `Casavi-web`. Si no aparece, usa **Adjust GitHub App Permissions** y dale acceso.
+3. No cambies nada de la configuración: Vercel detecta Next.js.
+4. En **Environment Variables**, agrega tus datos de contacto (tabla de abajo).
+5. Pulsa **Deploy**. Desde entonces, cada cambio en la rama principal se publica solo.
+
+| Variable | Ejemplo | Para qué |
+| --- | --- | --- |
+| `NEXT_PUBLIC_WHATSAPP` | 10 dígitos | Activa los botones y el formulario de cotización |
+| `NEXT_PUBLIC_INSTAGRAM` | usuario sin @ | Enlace a Instagram |
+| `NEXT_PUBLIC_DIRECCION`, `NEXT_PUBLIC_CIUDAD`, `NEXT_PUBLIC_ESTADO` | calle, ciudad, estado | Dirección, mapa y datos para Google |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.tudominio.com` | Solo con dominio propio |
+
+Si cambias una variable después de publicar, ve a **Deployments → Redeploy** para que se aplique.
+
+## Qué editar
+
+- **Modelos, textos y precios:** `src/data/salas.ts`
+- **Fotos:** reemplaza los archivos de `src/assets/` con el mismo nombre (horizontales 16:10, mínimo 1920 px de ancho). Las actuales son renders 3D ilustrativos, no fotos de los productos.
+- **Imagen al compartir en redes:** `src/app/opengraph-image.jpg` (1200 × 630)
+- **Horario:** `src/components/horario.tsx`, y `openingHours` en `src/app/page.tsx`
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint && npm run typecheck && npm run build
+```
