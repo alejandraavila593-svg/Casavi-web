@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GaleriaSala } from "@/components/galeria-sala";
 import { JsonLd } from "@/components/json-ld";
+import { Medidas } from "@/components/medidas";
 import { SalaPanel } from "@/components/sala-panel";
 import { site } from "@/config/site";
 import { getSala, salas, textoPrecio, type Sala } from "@/data/salas";
@@ -78,7 +79,9 @@ export default async function SalaPage({ params }: PageProps<"/salas/[slug]">) {
         </div>
       </section>
 
-      <section aria-labelledby="otras" className="wrap py-14 sm:py-20">
+      <Medidas sala={sala} />
+
+      <section aria-labelledby="otras" className="wrap pb-14 sm:pb-20">
         <h2 id="otras" className="mb-8 text-3xl sm:text-4xl">
           Compara con las demás
         </h2>

@@ -21,6 +21,8 @@ export type Sala = {
   configuracion: string;
   /** Precio público en pesos. */
   precio: number;
+  /** En centímetros. Sin este dato, la página ofrece pedir las medidas por WhatsApp. */
+  medidas?: { largo: number; fondo: number; alto: number };
   /** La primera foto es la principal. */
   fotos: [Foto, ...Foto[]];
 };
