@@ -5,9 +5,11 @@ import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
 import { JsonLd } from "@/components/json-ld";
 import { ProductoPanel } from "@/components/producto-panel";
+import { Testimonios } from "@/components/testimonios";
 import { mensajeCatalogo, mensajeDireccion, site, ubicacion } from "@/config/site";
 import { comedores } from "@/data/comedores";
 import { getSala, salas } from "@/data/salas";
+import { testimonios } from "@/data/testimonios";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -120,6 +122,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Testimonios testimonios={testimonios} />
 
       <section data-aparece="seccion" className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <div>
