@@ -5,7 +5,7 @@ import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
 import { JsonLd } from "@/components/json-ld";
 import { SalaPanel } from "@/components/sala-panel";
-import { site, ubicacion } from "@/config/site";
+import { mensajeDireccion, site, ubicacion } from "@/config/site";
 import { getSala, salas } from "@/data/salas";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -107,7 +107,9 @@ export default function Home() {
           <Horario />
           {ubicacion && <p className="mt-6 text-lg">{ubicacion}</p>}
           <CotizarLink
-            mensaje="Hola, quiero visitar el showroom de Casavi."
+            {...(ubicacion
+              ? { mensaje: "Hola, quiero visitar el showroom de Casavi." }
+              : { mensaje: mensajeDireccion, texto: "Pide la dirección por WhatsApp" })}
             className="mt-8 bg-walnut text-paper hover:bg-ink"
           />
         </div>

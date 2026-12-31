@@ -3,7 +3,6 @@ import cieloArena from "@/assets/cielo-arena.jpg";
 import cuboAzul from "@/assets/cubo-azul.jpg";
 import nubeArena from "@/assets/nube-arena.jpg";
 import nubeVerde from "@/assets/nube-verde.jpg";
-import tokioNegro from "@/assets/tokio-negro.jpg";
 import tokioVerde from "@/assets/tokio-verde.jpg";
 
 export type Foto = {
@@ -59,12 +58,6 @@ export const salas: Sala[] = [
     configuracion: "Herradura",
     precio: 14000,
     fotos: [
-      {
-        color: "Negro",
-        muestra: "#2b2b2d",
-        src: tokioNegro,
-        alt: "Sala Tokio negra en herradura, con módulos capitonados",
-      },
       {
         color: "Verde",
         muestra: "#26382a",

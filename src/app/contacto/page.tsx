@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CotizarForm } from "@/components/cotizar-form";
+import { CotizarLink } from "@/components/cotizar-link";
 import { Horario } from "@/components/horario";
-import { site, ubicacion } from "@/config/site";
+import { mensajeDireccion, site, ubicacion } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Showroom y contacto",
@@ -21,6 +22,13 @@ export default function ContactoPage() {
           Entre semana te recibimos sin cita. En fin de semana, avísanos antes para esperarte.
         </p>
         <Horario className="mt-10" />
+        {!ubicacion && site.whatsapp && (
+          <CotizarLink
+            mensaje={mensajeDireccion}
+            texto="Pide la dirección por WhatsApp"
+            className="mt-8 border border-ink hover:bg-ink hover:text-paper"
+          />
+        )}
         {ubicacion && (
           <p className="mt-8 text-lg">
             {ubicacion}
