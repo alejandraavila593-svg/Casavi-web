@@ -19,7 +19,7 @@ export default function ContactoPage() {
   return (
     <div className="wrap grid gap-14 py-12 sm:py-20 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h1 className="text-4xl sm:text-5xl">Ven a conocerlos</h1>
+        <h1 className="text-4xl sm:text-5xl">Visita el showroom</h1>
         <p className="mt-5 max-w-md text-lg text-ink-soft">
           Entre semana te recibimos sin cita. En fin de semana, avísanos antes para esperarte.
         </p>

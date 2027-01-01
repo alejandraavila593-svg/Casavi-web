@@ -10,8 +10,8 @@ export function Footer() {
   const whatsapp = whatsappUrl("Hola, me interesan los muebles de Casavi.");
   return (
     <footer className="bg-ink text-paper">
-      <div data-aparece="seccion" className="wrap grid gap-x-6 gap-y-10 py-14 sm:grid-cols-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <div className="sm:col-span-3 md:col-span-1">
+      <div data-aparece="seccion" className="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="col-span-2 sm:col-span-3 md:col-span-1">
           <Marca className="text-4xl" />
           <p className="mt-4 text-lg">Espacios que inspiran</p>
           {ubicacion && <p className="mt-4 max-w-xs text-paper/75">{ubicacion}</p>}

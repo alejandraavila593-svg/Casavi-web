@@ -1,5 +1,5 @@
 /* ============================================================
-   COMISIONES POR PAGO CON TARJETA: edita solo estos números.
+   COSTO DE PAGAR A MESES CON MERCADO PAGO: edita solo estos números.
 
    - Escribe el porcentaje sin el signo %. Ejemplo: 5 es 5 %, 7.5 es 7.5 %.
    - Usa punto para los decimales y deja el punto y coma al final.

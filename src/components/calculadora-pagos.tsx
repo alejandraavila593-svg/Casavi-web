@@ -23,7 +23,7 @@ export function CalculadoraPagos({
       <div data-aparece="seccion" className="grid gap-8 border-t border-ink/20 pt-10 sm:pt-14 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 id="pagos" className="text-3xl sm:text-4xl">
-            Calcula tu pago con tarjeta
+            Contado o a meses
           </h2>
           <fieldset className="mt-6">
             <legend className="mb-3 text-ink-soft">Elige el plazo</legend>
@@ -54,7 +54,7 @@ export function CalculadoraPagos({
                 <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
                   <div>
                     <dt className="text-ink-soft">
-                      {comision ? `Precio final con comisión (${comision}%)` : "Precio final"}
+                      {meses > 1 ? `Precio a ${texto}` : "Precio de contado"}
                     </dt>
                     <dd className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">{pago.total}</dd>
                   </div>
@@ -66,7 +66,8 @@ export function CalculadoraPagos({
                   </div>
                 </dl>
                 <p className="mt-6 text-sm text-ink-soft">
-                  Cálculo estimado{meses > 1 && ` a ${texto}`}. Confirma el total al cotizar.
+                  {meses > 1 && "Incluye el costo de pagar a meses con Mercado Pago. "}
+                  Cálculo estimado; confirma el total al cotizar.
                 </p>
               </>
             ) : (
